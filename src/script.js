@@ -36,8 +36,9 @@ const group = new THREE.Group();
 scene.add(group);
 
 group.scale.y = 2;
-group.rotation.y = 1;
-group.position.y = 0;
+group.rotation.y = 0.7;
+group.position.y = 1;
+group.position.x = 2.5;
 
 const cube1 = new THREE.Mesh(
     new THREE.BoxGeometry(1, 1, 1),
@@ -98,13 +99,26 @@ const sizes = {
     height: 600
 }
 
+const cursor = {
+    x: 0,
+    y: 0,
+}
+
+window.addEventListener('mousemove', (event) => 
+  {
+    cursor.x = event.clientX / sizes.width - 0.5;
+    cursor.y = - (event.clientY / sizes.height - 0.5);
+
+    console.log(cursor.x, cursor.y);
+  });
+
 /**
  * Camera
  */
 const camera = new THREE.PerspectiveCamera(75, sizes.width / sizes.height)
-camera.position.z = 4
-// camera.position.y = 1;
-// camera.position.x = 1;
+camera.position.z = 3;
+camera.position.y = 3;
+camera.position.x = 3;
 scene.add(camera)
 
 /**
@@ -127,6 +141,32 @@ const tick = () => {
   // cube2.rotation.y += 0.05;
   // cube1.rotation.y += 0.01;
   // cube3.rotation.y += 0.003;
+
+  // Move camera on mouse move
+
+  // camera.position.x = cursor.x * 10;
+  // camera.position.y = cursor.y * 10;
+
+  // camera.lookAt(group.position);
+
+  // Full rotation of the camera around the mesh
+  /*
+    We can go even further by doing a full rotation of the camera around the mesh by using Math.sin(...) and Math.cos(...).
+
+    sin and cos, when combined and used with the same angle, enable us to place things on a circle. To do a full rotation, that angle must have an amplitude of 2 times π (called "pi"). Just so you know, a full rotation is called a "tau" but we don't have access to this value in JavaScript and we have to use π instead.
+
+    You can access an approximation of π in native JavaScript using Math.PI.
+
+    To increase the radius of that circle, you can simply multiply the result of Math.sin(...) and Math.cos(...)
+  */
+
+    const angle = cursor.x * Math.PI * 2;
+    const radius = 5;
+
+    camera.position.x = group.position.x + Math.sin(angle) * radius;
+    camera.position.z = group.position.z + Math.cos(angle) * radius;
+    camera.position.y = group.position.y + cursor.y * 3;
+    camera.lookAt(group.position);
 
   renderer.render(scene, camera)
 
