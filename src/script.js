@@ -101,19 +101,6 @@ const sizes = {
     height: window.innerHeight
 }
 
-window.addEventListener('resize', () => {
-  //update sizes
-  sizes.width = window.innerWidth;
-  sizes.height = window.innerHeight;
-  
-  //update camera
-  camera.aspect = sizes.width / sizes.height;
-  camera.updateProjectionMatrix();
-
-  // update renderer
-  renderer.setSize(sizes.width, sizes.height);
-});
-
 const cursor = {
     x: 0,
     y: 0,
@@ -135,6 +122,29 @@ camera.position.z = 3;
 camera.position.y = 3;
 camera.position.x = 3;
 scene.add(camera)
+
+window.addEventListener('resize', () => {
+  //update sizes
+  sizes.width = window.innerWidth;
+  sizes.height = window.innerHeight;
+  
+  //update camera
+  camera.aspect = sizes.width / sizes.height;
+  camera.updateProjectionMatrix();
+
+  // update renderer
+  renderer.setSize(sizes.width, sizes.height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
+
+window.addEventListener('dblclick', () => {
+  if (!document.fullscreenElement) {
+    canvas.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+
+});
 
 
 /**
