@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import gsap from 'gsap';
 
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+
 function createLetterMaterial(displayedText, backgroundColor, textColor = 'white') {
     const textureCanvas = document.createElement('canvas');
     textureCanvas.width = 256;
@@ -95,9 +97,22 @@ scene.add(axesHelper);
  * Sizes
  */
 const sizes = {
-    width: 800,
-    height: 600
+    width: window.innerWidth,
+    height: window.innerHeight
 }
+
+window.addEventListener('resize', () => {
+  //update sizes
+  sizes.width = window.innerWidth;
+  sizes.height = window.innerHeight;
+  
+  //update camera
+  camera.aspect = sizes.width / sizes.height;
+  camera.updateProjectionMatrix();
+
+  // update renderer
+  renderer.setSize(sizes.width, sizes.height);
+});
 
 const cursor = {
     x: 0,
@@ -121,6 +136,7 @@ camera.position.y = 3;
 camera.position.x = 3;
 scene.add(camera)
 
+
 /**
  * Renderer
  */
@@ -128,6 +144,11 @@ const renderer = new THREE.WebGLRenderer({
     canvas: canvas
 })
 renderer.setSize(sizes.width, sizes.height)
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.target.copy(group.position);
+controls.update();
 
 // const clock = new THREE.Timer();
 
@@ -160,13 +181,18 @@ const tick = () => {
     To increase the radius of that circle, you can simply multiply the result of Math.sin(...) and Math.cos(...)
   */
 
-    const angle = cursor.x * Math.PI * 2;
-    const radius = 5;
+    // const angle = cursor.x * Math.PI * 2;
+    // const radius = 5;
 
-    camera.position.x = group.position.x + Math.sin(angle) * radius;
-    camera.position.z = group.position.z + Math.cos(angle) * radius;
-    camera.position.y = group.position.y + cursor.y * 3;
-    camera.lookAt(group.position);
+    // camera.position.x = group.position.x + Math.sin(angle) * radius;
+    // camera.position.z = group.position.z + Math.cos(angle) * radius;
+    // camera.position.y = group.position.y + cursor.y * 3;
+    // camera.lookAt(group.position);
+
+
+    /////////
+
+    controls.update();
 
   renderer.render(scene, camera)
 
