@@ -49,9 +49,20 @@ group.rotation.y = 0.7;
 group.position.y = 1;
 group.position.x = 2.5;
 
+const image = new Image();
+const texture = new THREE.Texture(image);
+texture.colorSpace = THREE.SRGBColorSpace
+
+image.onload = () => {
+  texture.needsUpdate = true;
+    console.log(texture);
+}
+
+image.src = '/door.jpg';
+
 const cube1 = new THREE.Mesh(
     new THREE.BoxGeometry(1, 1, 1),
-    new THREE.MeshBasicMaterial({ color: 0xff0000 })
+    new THREE.MeshBasicMaterial({ map: texture })
 );
 group.add(cube1);
 
@@ -170,6 +181,7 @@ window.addEventListener('dblclick', () => {
   }
 
 });
+
 
 
 /**
