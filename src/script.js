@@ -1,7 +1,14 @@
 import * as THREE from 'three'
 import gsap from 'gsap';
+import GUI from 'lil-gui';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+/**
+ * Debug
+ */
+
+const gui = new GUI();
+
 
 function createLetterMaterial(displayedText, backgroundColor, textColor = 'white') {
     const textureCanvas = document.createElement('canvas');
@@ -52,20 +59,38 @@ group.add(cube1);
 //     new THREE.BoxGeometry(1, 1, 1),
 //     new THREE.MeshBasicMaterial({ color: 'blue' })
 // );
+const cube2Settings = {
+    color: '#0000FF'
+};
 const cube2 = new THREE.Mesh(
     new THREE.BoxGeometry(1, 1, 1),
     [
-        createLetterMaterial('U', 'blue'), // right
-        createLetterMaterial('E', 'blue'), // left
-        new THREE.MeshBasicMaterial({ color: 'blue' }), // top
-        new THREE.MeshBasicMaterial({ color: 'blue' }), // bottom
-        createLetterMaterial('C', 'blue'), // front
-        createLetterMaterial('B', 'blue')  // back
+        createLetterMaterial('U', '#0000FF'), // right
+        createLetterMaterial('E', '#0000FF'), // left
+        new THREE.MeshBasicMaterial({ color: '#0000FF' }), // top
+        new THREE.MeshBasicMaterial({ color: '#0000FF' }), // bottom
+        createLetterMaterial('C', '#0000FF'), // front
+        createLetterMaterial('B', '#0000FF')  // back
     ]
 );
+
 group.add(cube2);
 
 cube2.position.x = 2;
+
+gui.add(cube2.position, 'y').min(-3).max(3).step(0.01).name('cube2 y position');
+gui.add(cube2, 'visible').name('cube2 visible');
+gui.addColor(cube2Settings, 'color')
+    .name('cube2 color')
+    .onChange((selectedColor) => {
+        cube2.material[2].color.set(selectedColor);
+        cube2.material[3].color.set(selectedColor);
+
+        cube2.material[0] = createLetterMaterial('U', selectedColor);
+        cube2.material[1] = createLetterMaterial('E', selectedColor);
+        cube2.material[4] = createLetterMaterial('C', selectedColor);
+        cube2.material[5] = createLetterMaterial('B', selectedColor);
+    });
 
 
 // const cube3 = new THREE.Mesh(
