@@ -30,6 +30,15 @@ function createLetterMaterial(displayedText, backgroundColor, textColor = 'white
 
     return new THREE.MeshBasicMaterial({ map: texture });
 }
+// Materials 
+
+const materialSphere = new THREE.MeshMatcapMaterial();
+materialSphere.matcap = new THREE.TextureLoader().load('/textures/matcaps/1.png');
+// materialSphere.colorSpace = THREE.SRGBColorSpace;
+
+// Mesh Lambert Material: reacts to light, but without specular highlights (shiny spots)
+const materialLambert = new THREE.MeshLambertMaterial();
+
 
 // Canvas
 const canvas = document.querySelector('canvas.webgl')
@@ -37,9 +46,29 @@ const canvas = document.querySelector('canvas.webgl')
 // Scene
 const scene = new THREE.Scene()
 
+// Lights
+const ambientLight = new THREE.AmbientLight(0xffffff, 1);
+scene.add(ambientLight);
+
+const piontLight = new THREE.PointLight(0xffffff, 30);
+piontLight.x = 2;
+piontLight.y = 3;
+piontLight.z = 4;
+scene.add(piontLight);
+
 /**
  * Object
  */
+
+const sphere = new THREE.Mesh(
+  new THREE.SphereGeometry(0.5, 16, 16),
+  materialLambert
+)
+
+scene.add(sphere);
+
+sphere.position.y = 2;
+sphere.position.x = 4;
 
 const group = new THREE.Group();
 scene.add(group);
@@ -52,6 +81,11 @@ group.position.x = 2.5;
 // Texture
 const textureLoader = new THREE.TextureLoader();
 const texture = textureLoader.load('/door.jpg');
+
+// texture.rotation = Math.PI / 4;
+// texture.center.x = 0.5;
+// texture.center.y = 0.5;
+
 texture.colorSpace = THREE.SRGBColorSpace;
 
 const cube1 = new THREE.Mesh(
